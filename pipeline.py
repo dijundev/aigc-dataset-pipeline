@@ -115,6 +115,7 @@ def run(src, out, min_side=None, threshold=6):
     print("完全重复 %d，近重复 %d（%d 组），入库 %d" % (exact_dupes, near_dupes, len(groups), len(kept)))
 
     # ---- 4. 归一化入库 + 组装导出记录
+    phash_map = dict(prints)
     rows = []
     for info in kept:
         im, _ = quality.load_rgb(info.path)
@@ -135,7 +136,7 @@ def run(src, out, min_side=None, threshold=6):
             "source": rec.get("source", "") or "",
             "license": rec.get("license", "") or "",
             "sha1": info.__dict__.get("sha1", ""),
-            "phash": "%016x" % dict(prints)[info.path] if info.path in dict(prints) else "",
+            "phash": "%016x" % phash_map[info.path],
         })
 
     # ---- 5. 导出三种格式
